@@ -11,10 +11,11 @@ fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
 Bring in exactly two delegates to help with the user's request, usually for
-review or feedback: Claude Opus and OpenAI's GPT Sol, at high reasoning
+review or feedback: Anthropic's Claude Opus and OpenAI's GPT Sol, at high reasoning
 effort. Use the latest version of each unless the user names a version.
 
-In T3 Code, use `orchestrator_capabilities` to resolve the models, then
+In T3 Code, use `orchestrator_capabilities` to resolve the models within
+Anthropic and OpenAI only, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
 the harness's subagent tools. If either model is unavailable, report it
 instead of substituting or adding another model.

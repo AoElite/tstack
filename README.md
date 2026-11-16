@@ -38,9 +38,10 @@ cp -R tstack/skills/* ~/.codex/skills/    # Codex
 
 - An authenticated [GitHub CLI](https://cli.github.com) (`gh`).
 - `python3` for `babysit-pr`'s `pr-wait` script.
-- `council` and `sol-loop` need subagents on other providers' models. T3 Code
-  does this with `delegate_task`. Otherwise you need a harness that can run
-  those models.
+- `council` needs Anthropic's Claude Opus and OpenAI's GPT Sol; `sol-loop`
+  needs OpenAI's GPT Sol. These are the only model providers used by the skills.
+  T3 Code runs these subagents with `delegate_task`. Otherwise you need a
+  harness that can run the required models.
 
 ## Make them yours
 
