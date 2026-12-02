@@ -11,7 +11,7 @@ not.
 |---|---|---|
 | `full-send` | "full send" | Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. |
 | `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
-| `council` | "council" | Gets review from Claude Opus and GPT Sol, and loops until they agree. |
+| `council` | "council" | Gets review from Claude Opus, GPT Sol, and Gemini Neon, and loops until they agree. |
 | `sol-loop` | "sol loop" | Reviews a change with GPT Sol in a loop until both agents agree. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
@@ -38,16 +38,16 @@ cp -R tstack/skills/* ~/.codex/skills/    # Codex
 
 - An authenticated [GitHub CLI](https://cli.github.com) (`gh`).
 - `python3` for `babysit-pr`'s `pr-wait` script.
-- `council` needs Anthropic's Claude Opus and OpenAI's GPT Sol; `sol-loop`
-  needs OpenAI's GPT Sol. These are the only model providers used by the skills.
-  T3 Code runs these subagents with `delegate_task`. Otherwise you need a
-  harness that can run the required models.
+- `council` needs Anthropic's Claude Opus, OpenAI's GPT Sol, and Google's
+  Gemini Neon; `sol-loop` needs OpenAI's GPT Sol. T3 Code runs these subagents
+  with `delegate_task`. Otherwise you need a harness that can run the required
+  models.
 
 ## Make them yours
 
 These are starting points. Edit them. Put personal settings, like which versions
-of Claude Opus and GPT Sol sit on your council, in your `CLAUDE.md` or
-`AGENTS.md`, so you can update the skills without losing them.
+of Claude Opus, GPT Sol, and Gemini Neon sit on your council, in your
+`CLAUDE.md` or `AGENTS.md`, so you can update the skills without losing them.
 
 ## License
 
