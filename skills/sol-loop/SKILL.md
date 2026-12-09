@@ -48,7 +48,7 @@ missing or pre-failing checks in the brief.
 In T3, call `orchestrator_capabilities`. Pick the latest OpenAI GPT Sol unless the user
 named a version. Do not hardcode an ID. Record provider, model, and effort
 only if exposed. Use `delegate_task` every round (`role: "review"`,
-`mode: "async"`). Save `taskId`. New `clientRequestId` per round.
+`mode: "async"`). Save `taskId`. Use a new `clientRequestId` for each attempt.
 `childThreadId` is storage, not the next target. Do not use
 `t3_thread_send`, `create_threads`, or `t3_thread_launch` for review.
 
@@ -58,8 +58,15 @@ only if it is set up to run Sol. If no route runs Sol, report the blocker. Do
 not substitute a model.
 
 Do not edit scoped files while review runs. Wait for the notice. Do not
-poll or start a second reviewer. Timeout, error, or no reply is not
-approval. On failure, cancel, verify stop, restart with the ledger.
+poll or start a second reviewer.
+
+Allow one restart per loop. If the review task reports an error, reaches its
+time limit, or ends without a verdict, use these steps.
+
+1. Cancel the review task.
+2. Check that the task stopped.
+3. If you already used the restart, stop the loop with an inconclusive result.
+4. Otherwise, restart the same round with the ledger.
 
 Round 1 brief (T3 children get no history):
 
@@ -75,6 +82,7 @@ polish, or nits; ask for a test only when you name the realistic future
 regression and why existing checks miss it. Other paths, rare cases, small
 perf, extra compat: nits.
 blocker = intended case wrong. should = real bug callers will hit, in intent. nit = rest.
+Return CHANGES if you find a blocker or a should. Return APPROVE if you find neither.
 Reply:
 VERDICT: APPROVE or CHANGES
 S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion> (stable ids)
@@ -99,18 +107,26 @@ review grew the diff, cut first. Do not agree just to end the loop.
 
 ## 4. Next round
 
-Start one only if budget remains and a blocker or should is open, behavior code
-changed, or approval does not cover the current behavior diff. Use a fresh
-`delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief,
-the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
-diff, and the change since last round. Tell Sol: open ids and changed code only.
+Start another round only if the budget permits it and one of these conditions applies.
+
+- The behavior changed after the last review.
+- Part of the current behavior diff still needs review.
+- You have new evidence about a blocker or should that remains open.
+
+In T3, start a new `delegate_task`. Elsewhere, use the saved native reviewer ID.
+Send the round 1 brief and the ledger (`fixed:` / `disagree:` / `declined:` + evidence).
+Send the same base diff and the changes since the last round.
+Ask Sol to check only open ids and changed code.
 Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 
 Agreed: APPROVE on the current behavior diff, no blocker or should open,
-no concern of your own. Stuck: an item stays disputed after two replies,
-or budget ends. Show both sides in 2-3 lines each. The user decides.
+no concern of your own.
+
+Stop if a dispute repeats and neither side has new evidence.
+Stop if a finding remains disputed after two replies. Stop when the budget ends.
+Show each side of a remaining dispute in 2-3 lines. The user decides.
 Budget end is not approval.
 
 Do not push during the loop. Push after agreement only if the user asked
